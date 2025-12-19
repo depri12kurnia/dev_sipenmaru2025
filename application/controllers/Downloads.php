@@ -10,6 +10,7 @@ class Downloads extends CI_Controller
         $this->load->helper('url');
         $this->load->helper('download');
         $this->load->library('pagination');
+        $this->load->model('M_prodi');
     }
 
     /**
@@ -40,6 +41,7 @@ class Downloads extends CI_Controller
         $data['categories'] = $this->M_downloads->get_categories();
         $data['types'] = $this->M_downloads->get_types();
         $data['title'] = 'Downloads';
+        $data['program_studi_all'] = $this->M_prodi->get_all_active();
 
         // Load the view
         $data['content'] = 'paneluser/downloads/index';

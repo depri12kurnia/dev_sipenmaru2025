@@ -9,6 +9,7 @@ class Sdm extends CI_Controller
         $this->load->model(['M_sdm']);
         $this->load->helper(['url', 'text', 'form', 'date']);
         $this->load->library('user_agent');
+        $this->load->model('M_prodi');
     }
 
     public function index()
@@ -19,6 +20,7 @@ class Sdm extends CI_Controller
         $data['statistics'] = $this->M_sdm->get_sdm_statistics();
         $data['program_studi_list'] = $this->M_sdm->get_program_studi_list();
         $data['divisi_list'] = $this->M_sdm->get_divisi_list();
+        $data['program_studi_all'] = $this->M_prodi->get_all_active();
 
         $data['content'] = 'paneluser/sdm/index';
         $this->load->view('layouts/user_layout', $data);

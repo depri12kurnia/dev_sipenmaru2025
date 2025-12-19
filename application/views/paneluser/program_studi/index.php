@@ -239,10 +239,6 @@
                                     </a>
                                 </h5>
 
-                                <p class="text-muted lh-lg mb-4" style="font-size: 0.95rem;">
-                                    <?= $prodi->featured_description ? character_limiter($prodi->featured_description, 100) : character_limiter($prodi->deskripsi, 100) ?>
-                                </p>
-
                                 <!-- Stats Row -->
                                 <div class="row g-2 text-center mb-3">
                                     <?php if ($prodi->akreditasi): ?>
@@ -281,25 +277,13 @@
 
 
 <!-- CTA Section -->
-<section class="cta-section py-5 bg-primary text-white">
-    <div class="container text-center">
-        <h2 class="mb-3">Siap Memulai Pendidikan Impianmu?</h2>
-        <p class="lead mb-4">Bergabunglah dengan ribuan mahasiswa yang telah memilih masa depan cerah bersama kami.</p>
-        <div class="row justify-content-center">
-            <div class="col-md-8">
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <a href="https://sipenmaru.poltekkesjakarta3.ac.id/" class="btn btn-light btn-lg btn-block">
-                            <i class="fas fa-user-plus mr-2"></i> Daftar Sekarang
-                        </a>
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <a href="<?= site_url('kontak') ?>" class="btn btn-outline-light btn-lg btn-block">
-                            <i class="fas fa-phone mr-2"></i> Hubungi Kami
-                        </a>
-                    </div>
-                </div>
-            </div>
+<section class="cta">
+    <div class="container">
+        <div data-aos="fade-up">
+            <h2>Bergabunglah dengan Keluarga Besar <br>Poltekkes Kemenkes Jakarta III</h2>
+            <p>Wujudkan cita-cita mulia Anda menjadi tenaga kesehatan profesional yang berkompeten</p>
+            <a href="https://euis.poltekkesjakarta3.ac.id/" target="_blank" class="btn btn-cta">Daftar SPMB Prestasi</a>
+            <a href="https://spmb-poltekkes.kemkes.go.id/" target="_blank" class="btn btn-cta">Daftar SPMB Bersama</a>
         </div>
     </div>
 </section>

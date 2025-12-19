@@ -12,7 +12,28 @@ class Home extends CI_Controller
 		$this->load->model('M_news');
 		$this->load->model('M_sliders');
 		$this->load->model('M_facilities');
+		$this->load->model('M_announcements');
 		$this->load->helper(['text', 'url']);
+
+		// Check if lang parameter is set
+		if ($this->input->get('lang')) {
+			$lang = $this->input->get('lang');
+			$supported_langs = ['id', 'en', 'english', 'indonesian'];
+
+			if (in_array($lang, $supported_langs)) {
+				// Map short codes to full language codes
+				$lang_map = [
+					'id' => 'indonesian',
+					'en' => 'english',
+					'english' => 'english',
+					'indonesian' => 'indonesian'
+				];
+
+				$full_lang = $lang_map[$lang];
+				$this->session->set_userdata('site_lang', $full_lang);
+				$this->config->set_item('language', $full_lang);
+			}
+		}
 	}
 
 	public function index()
@@ -20,12 +41,15 @@ class Home extends CI_Controller
 		$data['website'] = $this->M_settings->get_all_settings();
 		$data['title'] = 'Selamat Datang di Jurusan Poltekkes Kemenkes Jakarta';
 
+		// Data Pengumuman untuk homepage
+		$data['announcements'] = $this->M_announcements->get_for_display();
+
 		// Data Program Studi untuk homepage
 		$data['program_studi_featured'] = $this->M_prodi->get_featured(3); // 3 program studi featured
 		$data['program_studi_all'] = $this->M_prodi->get_all_active(); // Semua program studi aktif
 		$data['program_studi_by_jenjang'] = [
 			'D3' => $this->M_prodi->get_by_jenjang('D3', 5),
-			'S1' => $this->M_prodi->get_by_jenjang('S1', 5),
+			'Sarjana Terapan' => $this->M_prodi->get_by_jenjang('Sarjana Terapan', 5),
 			'PROFESI' => $this->M_prodi->get_by_jenjang('PROFESI', 5)
 		];
 

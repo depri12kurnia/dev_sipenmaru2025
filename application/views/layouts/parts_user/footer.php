@@ -3,13 +3,14 @@
     <div class="container">
         <div class="row g-4">
             <div class="col-lg-3 col-md-6">
-                <h5>Jurusan</h5>
-                <p>Membangun generasi tenaga kesehatan profesional dengan dedikasi tinggi untuk melayani masyarakat.</p>
+                <h5>SPMB</h5>
+                <p>Poltekkes Kemenkes Jakarta III Membangun generasi tenaga kesehatan profesional dengan dedikasi tinggi untuk melayani masyarakat.</p>
                 <div class="d-flex gap-3">
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
                     <a href="#"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
                     <a href="#"><i class="fab fa-instagram"></i></a>
-                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
                 </div>
             </div>
             <div class="col-lg-3 col-md-6">
@@ -34,10 +35,11 @@
             <div class="col-lg-3 col-md-6">
                 <h5>Layanan</h5>
                 <ul class="list-unstyled">
-                    <li><a href="#">Pendaftaran Online</a></li>
+                    <li><a href="#">Pendaftaran SPMB Prestasi</a></li>
+                    <li><a href="#">Pendaftaran SPMB Bersama</a></li>
+                    <li><a href="#">Pendaftaran SPMB RPL/Profesi</a></li>
                     <li><a href="#">Portal Akademik</a></li>
                     <li><a href="#">E-Learning</a></li>
-                    <li><a href="#">Klinik Pratama</a></li>
                 </ul>
             </div>
             <div class="col-lg-3 col-md-6">
@@ -45,7 +47,7 @@
                 <ul class="list-unstyled">
                     <li><i class="fas fa-map-marker-alt me-2"></i>Jl. Arteri JORR Jatiwarna Pondok Melati Kota Bekasi Jawa Barat 17415</li>
                     <li><i class="fas fa-phone me-2"></i>(021) 84978693</li>
-                    <li><i class="fas fa-envelope me-2"></i>sekretariat@poltekkesjakarta3.ac.id</li>
+                    <li><i class="fas fa-envelope me-2"></i>sipenmaru@poltekkesjakarta3.ac.id</li>
                     <li><i class="fas fa-clock me-2"></i>Sen-Jum: 07:30-16:00</li>
                 </ul>
             </div>

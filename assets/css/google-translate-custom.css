@@ -1,0 +1,508 @@
+/* ============================================
+   Google Translate Custom Styling
+   ============================================ */
+
+:root {
+    --primary-color: #00B9AD;
+    --secondary-color: #60C0D0;
+    --tertiary-color: #A8E6CF;
+    --text-dark: #2C3E50;
+    --text-light: #6C757D;
+    --border-light: #E8E8E8;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+    --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.15);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================
+   Language Switcher Container
+   ============================================ */
+.google-translate-container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-left: auto;
+    padding-left: 1rem;
+    position: relative;
+    z-index: 100;
+}
+
+/* Ensure navbar is above everything */
+.navbar,
+.navbar-expand-lg {
+    position: relative;
+    z-index: 99;
+}
+
+.navbar.sticky-top {
+    z-index: 99 !important;
+}
+
+/* SIMPLE Hide default Google Translate widget */
+#google_translate_element,
+.goog-te-banner-frame,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.goog-te-gutterized {
+    display: none !important;
+    visibility: hidden !important;
+    position: absolute !important;
+    z-index: -9999 !important;
+}
+
+/* Fix body positioning */
+body {
+    top: 0 !important;
+    position: relative !important;
+}
+
+/* ============================================
+   Custom Language Switcher
+   ============================================ */
+.custom-language-switcher {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    z-index: 1050;
+}
+
+/* ============================================
+   Translate Button
+   ============================================ */
+.custom-translate-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.875rem;
+    background: linear-gradient(135deg, transparent 0%, rgba(0, 185, 173, 0.05) 100%);
+    border: 2px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    transition: var(--transition);
+    position: relative;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.custom-translate-btn:hover {
+    background: linear-gradient(135deg, rgba(0, 185, 173, 0.08) 0%, rgba(96, 192, 208, 0.08) 100%);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    box-shadow: var(--shadow-sm);
+}
+
+.custom-translate-btn:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 185, 173, 0.1);
+}
+
+.custom-translate-btn:active {
+    transform: scale(0.98);
+}
+
+/* Flag Icon */
+.custom-translate-btn .flag-icon {
+    width: 20px;
+    height: 15px;
+    border-radius: 2px;
+    object-fit: cover;
+    border: 1px solid rgba(0, 185, 173, 0.2);
+    transition: transform 0.2s ease;
+}
+
+.custom-translate-btn:hover .flag-icon {
+    transform: scale(1.1);
+    border-color: var(--primary-color);
+}
+
+/* Chevron Icon */
+.custom-translate-btn i {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 12px;
+    color: currentColor;
+}
+
+.custom-translate-btn[aria-expanded="true"] i {
+    transform: rotate(180deg);
+}
+
+/* ============================================
+   Translate Dropdown
+   ============================================ */
+.translate-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 220px;
+    max-width: 90vw;
+    margin-top: 0.5rem;
+    background: white;
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    overflow: auto;
+    max-height: 400px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: var(--transition);
+    z-index: 2000;
+    backdrop-filter: blur(10px);
+    -webkit-transform: translateY(-10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.translate-dropdown.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    box-shadow: var(--shadow-lg);
+    -webkit-transform: translateY(0);
+}
+
+/* ============================================
+   Translate Options
+   ============================================ */
+.translate-option {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.875rem 1.125rem;
+    background: transparent;
+    border: none;
+    text-decoration: none;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 0.95rem;
+    font-weight: 500;
+    position: relative;
+    overflow: hidden;
+}
+
+.translate-option::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--primary-color);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.translate-option:hover {
+    background: linear-gradient(135deg, rgba(0, 185, 173, 0.08) 0%, rgba(96, 192, 208, 0.06) 100%);
+    color: var(--primary-color);
+}
+
+.translate-option:hover::before {
+    transform: scaleX(1);
+}
+
+.translate-option:focus-visible {
+    outline: none;
+    background: rgba(0, 185, 173, 0.1);
+    color: var(--primary-color);
+}
+
+.translate-option.active {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+}
+
+.translate-option.active::before {
+    background: white;
+    transform: scaleX(1);
+}
+
+/* Flag in Options */
+.translate-option .flag-icon {
+    width: 24px;
+    height: 18px;
+    border-radius: 3px;
+    object-fit: cover;
+    border: 1px solid rgba(0, 185, 173, 0.15);
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.translate-option:hover .flag-icon {
+    border-color: var(--primary-color);
+    box-shadow: 0 2px 6px rgba(0, 185, 173, 0.2);
+}
+
+.translate-option.active .flag-icon {
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Option Text */
+.translate-option span {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ============================================
+   Mobile Responsive
+   ============================================ */
+@media (max-width: 992px) {
+    .google-translate-container {
+        padding-left: 0.5rem;
+        margin-left: auto;
+    }
+
+    .translate-dropdown {
+        right: -50%;
+        transform: translateX(50%) translateY(-10px);
+        max-width: 95vw;
+        left: auto;
+    }
+
+    .translate-dropdown.show {
+        transform: translateX(50%) translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .google-translate-container {
+        padding-left: 0;
+        margin-left: auto;
+        margin-right: 0.25rem;
+    }
+
+    .custom-translate-btn {
+        padding: 0.5rem 0.6rem;
+        min-width: auto;
+        gap: 0.35rem;
+        font-size: 0.8rem;
+    }
+
+    .custom-translate-btn .flag-icon {
+        width: 18px;
+        height: 13px;
+    }
+
+    .custom-translate-btn i {
+        font-size: 10px;
+    }
+
+    .translate-dropdown {
+        min-width: 200px;
+        right: auto;
+        left: 50%;
+        transform: translateX(-50%) translateY(-10px);
+        max-width: calc(100vw - 20px);
+        margin-left: -100px;
+    }
+
+    .translate-dropdown.show {
+        transform: translateX(-50%) translateY(0);
+    }
+
+    .translate-option {
+        padding: 0.75rem 1rem;
+        font-size: 0.9rem;
+        gap: 0.6rem;
+    }
+
+    .translate-option .flag-icon {
+        width: 20px;
+        height: 15px;
+    }
+}
+
+@media (max-width: 576px) {
+    .google-translate-container {
+        margin-right: 0;
+        padding-left: 0;
+    }
+
+    .custom-translate-btn {
+        padding: 0.5rem;
+        font-size: 0.75rem;
+        gap: 0.2rem;
+    }
+
+    .custom-translate-btn #currentLang {
+        display: none;
+    }
+
+    .custom-translate-btn .flag-icon {
+        width: 16px;
+        height: 12px;
+    }
+
+    .custom-translate-btn i {
+        font-size: 9px;
+    }
+
+    .translate-dropdown {
+        min-width: 180px;
+        left: auto;
+        right: -10px;
+        transform: translateY(-10px);
+        max-width: 100vw;
+        margin-left: 0;
+    }
+
+    .translate-dropdown.show {
+        transform: translateY(0);
+    }
+
+    .translate-option {
+        padding: 0.7rem 0.9rem;
+        font-size: 0.85rem;
+    }
+
+    .translate-option .flag-icon {
+        width: 18px;
+        height: 13px;
+    }
+
+    .translate-option span {
+        font-size: 0.8rem;
+    }
+}
+
+/* ============================================
+   Accessibility
+   ============================================ */
+.custom-translate-btn:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* Keyboard navigation support */
+.translate-option:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--primary-color);
+    border-radius: 4px;
+}
+
+/* ============================================
+   Animation
+   ============================================ */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+}
+
+.translate-dropdown.show {
+    animation: slideDown 0.3s ease forwards;
+}
+
+/* ============================================
+   Dark Mode Support (Optional)
+   ============================================ */
+@media (prefers-color-scheme: dark) {
+    .custom-translate-btn {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(0, 185, 173, 0.08) 100%);
+        color: #E8E8E8;
+    }
+
+    .custom-translate-btn:hover {
+        background: linear-gradient(135deg, rgba(0, 185, 173, 0.15) 0%, rgba(96, 192, 208, 0.15) 100%);
+    }
+
+    .translate-dropdown {
+        background: #2C3E50;
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .translate-option {
+        color: #E8E8E8;
+    }
+
+    .translate-option:hover {
+        background: rgba(0, 185, 173, 0.15);
+        color: var(--secondary-color);
+    }
+
+    .translate-option.active {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    }
+}
+
+/* ============================================
+   Print Styles
+   ============================================ */
+@media print {
+
+    .google-translate-container,
+    .custom-language-switcher,
+    .translate-dropdown {
+        display: none !important;
+    }
+}
+
+/* ============================================
+   High Contrast Mode Support
+   ============================================ */
+@media (prefers-contrast: more) {
+    .custom-translate-btn {
+        border-color: currentColor;
+    }
+
+    .translate-dropdown {
+        border-width: 2px;
+    }
+
+    .translate-option {
+        border-bottom: 1px solid var(--border-light);
+    }
+
+    .translate-option:last-child {
+        border-bottom: none;
+    }
+}
+
+/* ============================================
+   Reduced Motion Support
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+
+    .custom-translate-btn,
+    .translate-dropdown,
+    .translate-option,
+    .custom-translate-btn i,
+    .custom-translate-btn .flag-icon,
+    .translate-option .flag-icon {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .custom-translate-btn[aria-expanded="true"] i {
+        transform: rotate(180deg);
+    }
+}

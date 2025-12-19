@@ -8,6 +8,7 @@ class Tentang extends CI_Controller
         parent::__construct();
         $this->load->model('M_menu_items');
         $this->load->model('M_settings');
+        $this->load->model('M_prodi');
     }
 
     /**
@@ -35,6 +36,8 @@ class Tentang extends CI_Controller
 
         // Load tentang menu for navbar
         $data['tentang_menu'] = $this->M_menu_items->get_by_category_slug('tentang-kami');
+        $data['program_studi_all'] = $this->M_prodi->get_all_active();
+
 
         // Load the view
         $data['content'] = 'pages/tentang_detail';

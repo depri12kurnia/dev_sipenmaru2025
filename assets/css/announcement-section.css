@@ -1,0 +1,140 @@
+/* =========================
+   Announcements Section
+========================= */
+.announcements {
+    padding: 60px 0;
+    background: #f8f9fa;
+}
+
+.announcements .section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.announcements .section-title h2 {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #222;
+}
+
+.announcements .section-title p {
+    color: #666;
+    font-size: 15px;
+}
+
+/* Card */
+.announcement-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 25px;
+    height: 100%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.announcement-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Icon */
+.announcement-icon {
+    width: 50px;
+    height: 50px;
+    background: #00B9AD;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+/* Badge */
+.announcement-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #00B9AD;
+    background: rgba(13, 110, 253, 0.1);
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+
+/* Title & subtitle */
+.announcement-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #222;
+}
+
+.announcement-subtitle {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+/* Meta */
+.announcement-meta {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+/* Items */
+.announcement-items {
+    margin-bottom: 15px;
+}
+
+.announcement-item {
+    font-size: 14px;
+    color: #444;
+    padding-left: 15px;
+    position: relative;
+    margin-bottom: 6px;
+}
+
+.announcement-item::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #00B9AD;
+}
+
+/* Actions */
+.announcement-actions {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.announcement-link {
+    font-size: 14px;
+    color: #00B9AD;
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.announcement-link:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .announcement-card {
+        padding: 20px;
+    }
+
+    .announcement-title {
+        font-size: 16px;
+    }
+}

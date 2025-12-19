@@ -75,7 +75,7 @@ class News extends CI_Controller
         $data['meta_description'] = 'Update terbaru seputar berita dan pengumuman SPMB Poltekkes Kemenkes Jakarta III';
 
         // Data untuk navbar
-        $data['program_studi_all'] = $this->m_prodi->get_all_active(10);
+        $data['program_studi_all'] = $this->m_prodi->get_all_active(20);
 
         $data['content'] = 'paneluser/news/index';
         $this->load->view('layouts/user_layout', $data);

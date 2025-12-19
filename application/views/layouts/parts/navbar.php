@@ -106,6 +106,14 @@
                               </p>
                           </a>
                       </li>
+                      <li class="nav-item">
+                          <a href="<?php echo base_url('admin/announcements'); ?>" class="nav-link <?= ($this->uri->segment(1) == 'admin') && $this->uri->segment(2) == 'announcements' ? 'active' : ''; ?>">
+                              <i class="nav-icon fas fa-newspaper"></i>
+                              <p>
+                                  Master Announcements
+                              </p>
+                          </a>
+                      </li>
                       <li class="nav-header">Menu</li>
                       <li class="nav-item">
                           <a href="<?php echo base_url('admin/prodi'); ?>" class="nav-link <?= ($this->uri->segment(1) == 'admin') && $this->uri->segment(2) == 'prodi' ? 'active' : ''; ?>">

@@ -1,6 +1,6 @@
 <style>
     .download-hero {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: linear-gradient(135deg, #00B9AD 0%, #60C0D0 100%);
         color: white;
         padding: 60px 0;
         margin-bottom: 40px;
@@ -63,12 +63,12 @@
 
     .badge-category {
         background: #e3f2fd;
-        color: #1976d2;
+        color: #60C0D0;
     }
 
     .badge-type {
         background: #f3e5f5;
-        color: #7b1fa2;
+        color: #00B9AD;
     }
 
     .download-date {
@@ -83,7 +83,7 @@
     }
 
     .btn-download {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: linear-gradient(135deg, #00B9AD 0%, #60C0D0 100%);
         border: none;
         color: white;
         padding: 8px 20px;

@@ -87,8 +87,8 @@
         <div data-aos="fade-up">
             <h2>Bergabunglah dengan Keluarga Besar <br>Poltekkes Kemenkes Jakarta III</h2>
             <p>Wujudkan cita-cita mulia Anda menjadi tenaga kesehatan profesional yang berkompeten</p>
-            <a href="https://sipenmaru.poltekkesjakarta3.ac.id/" class="btn btn-cta">Daftar SPMB Prestasi Sekarang</a>
-            <a href="https://sipenmaru.poltekkesjakarta3.ac.id/" class="btn btn-cta">Daftar SPMB Bersama Sekarang</a>
+            <a href="https://euis.poltekkesjakarta3.ac.id/" target="_blank" class="btn btn-cta">Daftar SPMB Prestasi</a>
+            <a href="https://spmb-poltekkes.kemkes.go.id/" target="_blank" class="btn btn-cta">Daftar SPMB Bersama</a>
         </div>
     </div>
 </section>

@@ -182,7 +182,7 @@ class Sliders extends CI_Controller
     private function _upload_image($old_image = null)
     {
         $config['upload_path']   = './public/uploads/sliders/';
-        $config['allowed_types'] = 'jpg|jpeg|png|gif';
+        $config['allowed_types'] = 'jpg|jpeg|png|gif|webp';
         $config['max_size']      = 2048; // Maksimum 2MB
         $config['file_name']     = time() . '_' . $_FILES['image']['name'];
 

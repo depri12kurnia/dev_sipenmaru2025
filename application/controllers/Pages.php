@@ -9,6 +9,7 @@ class Pages extends CI_Controller
         $this->load->model('M_settings');
         $this->load->model('M_menu_items');
         $this->load->model('M_menu_categories');
+        $this->load->model('M_prodi', 'm_prodi');
     }
 
     /**
@@ -25,6 +26,7 @@ class Pages extends CI_Controller
         // Get navbar menu structure
         $data['navbar_menu'] = $this->M_menu_items->get_navbar_structure();
         $data['website'] = $this->M_settings->get_main_settings();
+        $data['program_studi_all'] = $this->m_prodi->get_all_active();
 
         // Page data
         $data['page'] = $page;

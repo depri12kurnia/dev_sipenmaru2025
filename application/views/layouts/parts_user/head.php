@@ -1543,6 +1543,7 @@
 
     /* News Section */
     .news {
+        background: linear-gradient(135deg, #f8fdfc 0%, #e0f7f4 30%, #f0faf9 70%, #f8fdfc 100%);
         padding: 100px 0;
     }
 
@@ -1816,4 +1817,61 @@
         text-decoration: none;
         transform: translateY(-3px);
     }
+
+    /* Language Switcher Styles */
+    .navbar #languageDropdown {
+        font-weight: 500;
+        padding: 0.5rem 0.75rem;
+    }
+
+    .navbar #languageDropdown:hover {
+        color: var(--primary-color) !important;
+        transition: color 0.3s ease;
+    }
+
+    .navbar .dropdown-menu[aria-labelledby="languageDropdown"] {
+        min-width: 180px;
+    }
+
+    .navbar .dropdown-menu[aria-labelledby="languageDropdown"] .dropdown-item {
+        padding: 0.75rem 1rem;
+        border-radius: 0.25rem;
+    }
+
+    .navbar .dropdown-menu[aria-labelledby="languageDropdown"] .dropdown-item:hover {
+        background-color: rgba(0, 185, 173, 0.1);
+        color: var(--primary-color);
+    }
+
+    .navbar .dropdown-menu[aria-labelledby="languageDropdown"] .dropdown-item.active {
+        background-color: var(--primary-color);
+        color: white;
+        font-weight: 500;
+    }
+
+    .navbar .dropdown-menu[aria-labelledby="languageDropdown"] .dropdown-item.active::after {
+        content: ' ✓';
+        margin-left: 0.5rem;
+    }
+
+    .navbar #languageDropdown i.fas {
+        transition: transform 0.2s ease;
+    }
+
+    .navbar #languageDropdown:hover i.fas {
+        transform: scale(1.1);
+    }
+
+    @media (max-width: 991.98px) {
+        .navbar #languageDropdown {
+            margin-top: 0.5rem;
+        }
+
+        .navbar .dropdown-menu[aria-labelledby="languageDropdown"] {
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 0.375rem;
+        }
+    }
 </style>
+<!-- Announcement Section CSS -->
+<link rel="stylesheet" href="<?php echo base_url('assets/css/announcement-section.css'); ?>"">

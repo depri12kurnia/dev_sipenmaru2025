@@ -32,6 +32,12 @@
                         <i class="fas fa-home me-1"></i>Beranda
                     </a>
                 </li>
+                <li class="nav-item">
+                    <!-- <a class="nav-link" href="#news"> -->
+                    <a class="nav-link" href="<?= site_url('news') ?>">
+                        <i class="fas fa-newspaper me-1"></i>Berita
+                    </a>
+                </li>
                 <?php
                 // Load tentang menu items dynamically
                 if (!isset($tentang_menu) || empty($tentang_menu)) {
@@ -124,6 +130,37 @@
                         <li><a class="dropdown-item" href="#"><i class="fas fa-info-circle me-2"></i>Info Pendaftaran</a></li>
                     </ul>
                 </li>
+                <?php
+                // Load academic menu items dynamically
+                if (!isset($persyaratan_menu) || empty($persyaratan_menu)) {
+                    $CI = &get_instance();
+                    if (!isset($CI->m_menu_items)) {
+                        $CI->load->model('M_menu_items', 'm_menu_items');
+                    }
+                    // Get academic category items (assuming 'persyaratan' slug)
+                    $persyaratan_menu = $CI->m_menu_items->get_by_category_slug('persyaratan');
+                }
+                ?>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="persyaratanDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-clipboard-list me-1"></i>Persyaratan
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="persyaratanDropdown">
+                        <?php if (!empty($persyaratan_menu)): ?>
+                            <?php foreach ($persyaratan_menu as $item): ?>
+                                <li>
+                                    <a class="dropdown-item" href="<?= site_url('persyaratan/' . $item->slug) ?>">
+                                        <i class="<?= !empty($item->icon) ? $item->icon : 'fas fa-file-alt' ?> me-2"></i>
+                                        <?= htmlspecialchars($item->title) ?>
+                                    </a>
+                                </li>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <!-- Fallback static menu if no database items -->
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-empty-alt"></i>Kosong</a></li>
+                        <?php endif; ?>
+                    </ul>
+                </li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#features" id="facilitiesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                         <i class="fas fa-building me-1"></i>Fasilitas
@@ -197,91 +234,16 @@
                         <li><a class="dropdown-item" href="<?= site_url('facilities') ?>?featured=1"><i class="fas fa-star me-2"></i>Fasilitas Unggulan</a></li>
                     </ul>
                 </li>
-                <?php
-                // Load academic menu items dynamically
-                if (!isset($academic_menu) || empty($academic_menu)) {
-                    $CI = &get_instance();
-                    if (!isset($CI->m_menu_items)) {
-                        $CI->load->model('M_menu_items', 'm_menu_items');
-                    }
-                    // Get academic category items (assuming 'akademik' slug)
-                    $academic_menu = $CI->m_menu_items->get_by_category_slug('akademik');
-                }
-                ?>
 
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" id="academicDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        <i class="fas fa-university me-1"></i>Akademik
-                    </a>
-                    <ul class="dropdown-menu" aria-labelledby="academicDropdown">
-                        <?php if (!empty($academic_menu)): ?>
-                            <?php foreach ($academic_menu as $item): ?>
-                                <li>
-                                    <a class="dropdown-item" href="<?= site_url('akademik/' . $item->slug) ?>">
-                                        <i class="<?= !empty($item->icon) ? $item->icon : 'fas fa-file-alt' ?> me-2"></i>
-                                        <?= htmlspecialchars($item->title) ?>
-                                    </a>
-                                </li>
-                            <?php endforeach; ?>
-                        <?php else: ?>
-                            <!-- Fallback static menu if no database items -->
-                            <li><a class="dropdown-item" href="#"><i class="fas fa-calendar-alt me-2"></i>Kosong</a></li>
-                        <?php endif; ?>
-                    </ul>
-                </li>
-
-                <?php
-                // Load academic menu items dynamically
-                if (!isset($persyaratan_menu) || empty($persyaratan_menu)) {
-                    $CI = &get_instance();
-                    if (!isset($CI->m_menu_items)) {
-                        $CI->load->model('M_menu_items', 'm_menu_items');
-                    }
-                    // Get academic category items (assuming 'persyaratan' slug)
-                    $persyaratan_menu = $CI->m_menu_items->get_by_category_slug('persyaratan');
-                }
-                ?>
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" id="persyaratanDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        <i class="fas fa-clipboard-list me-1"></i>Persyaratan
-                    </a>
-                    <ul class="dropdown-menu" aria-labelledby="persyaratanDropdown">
-                        <?php if (!empty($persyaratan_menu)): ?>
-                            <?php foreach ($persyaratan_menu as $item): ?>
-                                <li>
-                                    <a class="dropdown-item" href="<?= site_url('persyaratan/' . $item->slug) ?>">
-                                        <i class="<?= !empty($item->icon) ? $item->icon : 'fas fa-file-alt' ?> me-2"></i>
-                                        <?= htmlspecialchars($item->title) ?>
-                                    </a>
-                                </li>
-                            <?php endforeach; ?>
-                        <?php else: ?>
-                            <!-- Fallback static menu if no database items -->
-                            <li><a class="dropdown-item" href="#"><i class="fas fa-empty-alt"></i>Kosong</a></li>
-                        <?php endif; ?>
-                    </ul>
-                </li>
-                <li class="nav-item">
-                    <!-- <a class="nav-link" href="#news"> -->
-                    <a class="nav-link" href="<?= site_url('news') ?>">
-                        <i class="fas fa-newspaper me-1"></i>Berita
-                    </a>
-                </li>
                 <li class="nav-item">
                     <!-- <a class="nav-link" href="#news"> -->
                     <a class="nav-link" href="<?= site_url('downloads') ?>">
                         <i class="fas fa-download me-1"></i>Downloads
                     </a>
                 </li>
-
-
-
-                <li class="nav-item">
-                    <a class="nav-link" href="<?php echo site_url('auth/login'); ?>">
-                        <i class="fas fa-sign-in-alt me-1"></i>Login
-                    </a>
-                </li>
             </ul>
+            <div class="google-translate-container ms-auto">
+            </div>
         </div>
     </div>
 </nav>

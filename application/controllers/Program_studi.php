@@ -18,12 +18,13 @@ class Program_studi extends CI_Controller
     public function index()
     {
         // Load data dengan limit untuk performa lebih baik - minimal query untuk load awal
-        $prodi_list = $this->m_prodi->get_public_list(8); // Kurangi limit untuk load lebih cepat
+        $prodi_list = $this->m_prodi->get_public_list(16); // Kurangi limit untuk load lebih cepat
         $stats = $this->m_prodi->get_public_statistics();
 
         // Load data tambahan
-        $prodi_featured = $this->m_prodi->get_featured_programs(6); // Load program unggulan
+        $prodi_featured = $this->m_prodi->get_featured_programs(16); // Load program unggulan
         $jenjang_list = $this->m_prodi->get_jenjang_list(); // Get dari database dengan count
+        $program_studi_all = $this->m_prodi->get_all_active(20);
 
         $data = array(
             'title' => 'Program Studi',
@@ -33,7 +34,7 @@ class Program_studi extends CI_Controller
             'prodi_featured' => $prodi_featured,
             'stats' => $stats,
             'jenjang_list' => $jenjang_list,
-            'program_studi_all' => $this->m_prodi->get_all_active() // Untuk navbar
+            'program_studi_all' => $program_studi_all // Untuk navbar
         );
 
         $data['content'] = 'paneluser/program_studi/index';
