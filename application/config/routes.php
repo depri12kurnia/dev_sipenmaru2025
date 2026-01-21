@@ -154,3 +154,7 @@ $route['downloads/search'] = 'downloads/search';
 $route['downloads/category/(:any)'] = 'downloads/category/$1';
 $route['downloads/type/(:any)'] = 'downloads/type/$1';
 $route['downloads/download/(:num)'] = 'downloads/download/$1';
+
+// Guide Routes (Frontend)
+$route['registration_guide'] = 'registration_guide';
+$route['registration_guide/(:any)'] = 'registration_guide/type/$1';

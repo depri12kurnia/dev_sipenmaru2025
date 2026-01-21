@@ -88,6 +88,61 @@
         margin-bottom: 40px;
     }
 
+    /* Article tables — clean, roomy, bordered like the screenshot */
+    .article-content table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        background: #ffffff;
+        border: 1px solid var(--border-color, #e5e7eb);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .article-content thead th {
+        padding: 16px 20px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--text-dark, #2c3e50);
+        background: var(--bg-light, #f8f9fa);
+        border-bottom: 1px solid var(--border-color, #e5e7eb);
+    }
+
+    .article-content tbody td {
+        padding: 18px 20px;
+        color: var(--text-dark, #2c3e50);
+        vertical-align: top;
+    }
+
+    /* Subtle separators between rows for clarity */
+    .article-content tbody tr:not(:last-child) td {
+        border-bottom: 1px solid #eef2f7;
+    }
+
+    /* Emphasize first column and set comfortable width */
+    .article-content th:first-child,
+    .article-content td:first-child {
+        width: 35%;
+        font-weight: 600;
+    }
+
+    /* Mobile: keep it usable via horizontal scroll */
+    @media (max-width: 576px) {
+        .article-content table {
+            display: block;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border-radius: 10px;
+        }
+
+        .article-content thead th,
+        .article-content tbody td {
+            padding: 14px 16px;
+        }
+    }
+
     .article-content h1,
     .article-content h2,
     .article-content h3,

@@ -40,56 +40,21 @@
                     </p>
 
                     <div class="hero-actions mb-5">
-                        <a href="#programs" class="btn btn-white btn-lg rounded-pill px-4 py-3 me-3 shadow-lg hover-lift">
-                            <i class="fas fa-search me-2"></i>Jelajahi Program
+                        <a href="<?= site_url('pendaftaran') ?>" class="btn btn-outline-light btn-lg rounded-pill px-4 py-3 shadow-lg hover-lift">
+                            <i class="fas fa-user-plus me-2"></i>Daftar Sekarang Jalur SPMB Prestasi
                         </a>
                         <a href="<?= site_url('pendaftaran') ?>" class="btn btn-outline-light btn-lg rounded-pill px-4 py-3 shadow-lg hover-lift">
-                            <i class="fas fa-user-plus me-2"></i>Daftar Sekarang
+                            <i class="fas fa-user-plus me-2"></i>Daftar Sekarang Jalur Mandiri SPMB RPL
+                        </a>
+                        <a href="<?= site_url('pendaftaran') ?>" class="btn btn-outline-light btn-lg rounded-pill px-4 py-3 shadow-lg hover-lift">
+                            <i class="fas fa-user-plus me-2"></i>Daftar Sekarang Jalur SPMB Bersama
+                        </a>
+                        <a href="<?= site_url('pendaftaran') ?>" class="btn btn-outline-light btn-lg rounded-pill px-4 py-3 shadow-lg hover-lift">
+                            <i class="fas fa-user-plus me-2"></i>Daftar Sekarang Jalur SPMB Mandiri Reguler
                         </a>
                     </div>
                 </div>
 
-                <!-- Quick Stats -->
-                <div class="hero-stats">
-                    <div class="row g-4">
-                        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
-                            <div class="stat-card">
-                                <div class="stat-icon">
-                                    <i class="fas fa-graduation-cap"></i>
-                                </div>
-                                <div class="stat-content">
-                                    <h3 class="stat-number"><?= $stats['total_prodi'] ?></h3>
-                                    <p class="stat-label">Program Studi</p>
-                                    <small class="stat-sublabel">Terakreditasi A & B</small>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
-                            <div class="stat-card">
-                                <div class="stat-icon">
-                                    <i class="fas fa-users"></i>
-                                </div>
-                                <div class="stat-content">
-                                    <h3 class="stat-number"><?= number_format($stats['total_mahasiswa']) ?></h3>
-                                    <p class="stat-label">Mahasiswa Aktif</p>
-                                    <small class="stat-sublabel">Dari berbagai daerah</small>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
-                            <div class="stat-card">
-                                <div class="stat-icon">
-                                    <i class="fas fa-user-graduate"></i>
-                                </div>
-                                <div class="stat-content">
-                                    <h3 class="stat-number"><?= number_format($stats['total_alumni']) ?></h3>
-                                    <p class="stat-label">Alumni</p>
-                                    <small class="stat-sublabel">Berkarir profesional</small>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
             <div class="col-lg-6" data-aos="fade-left" data-aos-delay="400">
                 <div class="hero-visual">
@@ -526,6 +491,19 @@
         font-size: 1.1rem;
         font-weight: 400;
         line-height: 1.8;
+    }
+
+    /* Space out hero action buttons */
+    .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        /* adjust spacing as needed */
+    }
+
+    .hero-actions .btn {
+        margin: 0;
+        /* rely on flex gap for spacing */
     }
 
     .btn-white {

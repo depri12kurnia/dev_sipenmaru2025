@@ -145,7 +145,14 @@
                     <a class="nav-link dropdown-toggle" href="#" id="persyaratanDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                         <i class="fas fa-clipboard-list me-1"></i>Persyaratan
                     </a>
+
                     <ul class="dropdown-menu" aria-labelledby="persyaratanDropdown">
+                        <li>
+                            <a class="dropdown-item" href="<?= site_url('registration_guide') ?>">
+                                <i class="fas fa-info-circle"></i>
+                                Petunjuk Pendaftaran
+                            </a>
+                        </li>
                         <?php if (!empty($persyaratan_menu)): ?>
                             <?php foreach ($persyaratan_menu as $item): ?>
                                 <li>

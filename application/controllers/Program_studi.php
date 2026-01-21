@@ -73,7 +73,7 @@ class Program_studi extends CI_Controller
                 $prodi->nama_prodi => ''
             )
         );
-
+        $data['program_studi_all'] = $this->m_prodi->get_all_active();
         $data['content'] = 'paneluser/program_studi/detail';
         $this->load->view('layouts/user_layout', $data);
     }
@@ -181,6 +181,7 @@ class Program_studi extends CI_Controller
                 'Pencarian' => ''
             )
         );
+        $data['program_studi_all'] = $this->M_prodi->get_all_active();
 
         $data['content'] = 'paneluser/program_studi/search';
         $this->load->view('layouts/user_layout', $data);

@@ -279,80 +279,10 @@
                 <?php endforeach; ?>
             <?php else: ?>
                 <!-- Default news jika tidak ada data -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="news-card" data-aos="fade-up" data-aos-delay="100">
-                        <div class="news-image" style="background-image: url('<?= base_url('assets/img/default-news.jpg') ?>');">
-                            <div class="news-overlay">
-                                <div class="news-date">
-                                    <i class="fas fa-calendar-alt me-1"></i>
-                                    <?= date('d M Y') ?>
-                                </div>
-                                <div class="news-category">
-                                    <i class="fas fa-tag me-1"></i>
-                                    Pengumuman
-                                </div>
-                            </div>
-                        </div>
-                        <div class="news-content">
-                            <h4 class="news-title">Selamat Datang di Portal Berita</h4>
-                            <p class="news-excerpt">
-                                Portal berita resmi Fakultas Kesehatan yang menyajikan informasi terkini seputar kegiatan akademik dan prestasi mahasiswa.
-                            </p>
-                            <a href="<?= site_url('news') ?>" class="news-link">
-                                Baca Selengkapnya <i class="fas fa-arrow-right ms-1"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="news-card" data-aos="fade-up" data-aos-delay="200">
-                        <div class="news-image" style="background-image: url('<?= base_url('assets/img/default-news.jpg') ?>');">
-                            <div class="news-overlay">
-                                <div class="news-date">
-                                    <i class="fas fa-calendar-alt me-1"></i>
-                                    <?= date('d M Y') ?>
-                                </div>
-                                <div class="news-category">
-                                    <i class="fas fa-tag me-1"></i>
-                                    Informasi
-                                </div>
-                            </div>
-                        </div>
-                        <div class="news-content">
-                            <h4 class="news-title">Pendaftaran Mahasiswa Baru</h4>
-                            <p class="news-excerpt">
-                                Informasi pendaftaran mahasiswa baru untuk program studi unggulan di Fakultas Kesehatan.
-                            </p>
-                            <a href="<?= site_url('news') ?>" class="news-link">
-                                Baca Selengkapnya <i class="fas fa-arrow-right ms-1"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="news-card" data-aos="fade-up" data-aos-delay="300">
-                        <div class="news-image" style="background-image: url('<?= base_url('assets/img/default-news.jpg') ?>');">
-                            <div class="news-overlay">
-                                <div class="news-date">
-                                    <i class="fas fa-calendar-alt me-1"></i>
-                                    <?= date('d M Y') ?>
-                                </div>
-                                <div class="news-category">
-                                    <i class="fas fa-tag me-1"></i>
-                                    Kegiatan
-                                </div>
-                            </div>
-                        </div>
-                        <div class="news-content">
-                            <h4 class="news-title">Kegiatan Praktik Klinik</h4>
-                            <p class="news-excerpt">
-                                Kegiatan praktik klinik mahasiswa di rumah sakit mitra untuk pengalaman langsung di dunia kesehatan.
-                            </p>
-                            <a href="<?= site_url('news') ?>" class="news-link">
-                                Baca Selengkapnya <i class="fas fa-arrow-right ms-1"></i>
-                            </a>
-                        </div>
-                    </div>
+                <div class="text-center py-5">
+                    <i class="fas fa-newspaper fa-4x text-muted mb-3"></i>
+                    <h4>Belum Ada Berita</h4>
+                    <p class="text-muted">Saat ini belum ada berita yang dipublikasikan.</p>
                 </div>
             <?php endif; ?>
         </div>

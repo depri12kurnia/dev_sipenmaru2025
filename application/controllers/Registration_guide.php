@@ -1,0 +1,48 @@
+<?php
+defined('BASEPATH') or exit('No direct script access allowed');
+
+class Registration_guide extends CI_Controller
+{
+
+    public function __construct()
+    {
+        parent::__construct();
+        $this->load->model('M_registration_guide');
+        $this->load->helper(['url']);
+    }
+
+    /**
+     * Default → redirect ke mandiri
+     */
+    public function index()
+    {
+        redirect('registration_guide/type/prestasi');
+    }
+
+    /**
+     * Petunjuk berdasarkan type
+     * @param string $type (prestasi|bersama|mandiri)
+     */
+    public function type($type = 'prestasi')
+    {
+        // Validasi type
+        if (!in_array($type, ['prestasi', 'bersama', 'mandiri'])) {
+            show_404();
+        }
+
+        $data['type']   = $type;
+        $data['guides'] = $this->M_registration_guide->get_by_type($type);
+
+        // Judul dinamis
+        $title_map = [
+            'prestasi' => 'Petunjuk Pendaftaran Jalur Prestasi',
+            'bersama'  => 'Petunjuk Pendaftaran Jalur Bersama',
+            'mandiri'  => 'Petunjuk Pendaftaran Jalur Mandiri'
+        ];
+
+        $data['title'] = $title_map[$type];
+
+        $data['content'] = 'paneluser/guide/type';
+        $this->load->view('layouts/user_layout', $data);
+    }
+}
