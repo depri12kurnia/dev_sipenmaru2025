@@ -11,6 +11,7 @@ class Downloads extends CI_Controller
         $this->load->helper('download');
         $this->load->library('pagination');
         $this->load->model('M_prodi');
+        $this->load->model('M_settings');
     }
 
     /**

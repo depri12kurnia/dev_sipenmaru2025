@@ -64,12 +64,12 @@
                                     </a>
                                 </li>
                             <?php endforeach; ?>
-                            <li>
+                            <!-- <li>
                                 <a class="dropdown-item" href="<?= site_url('sdm') ?>">
                                     <i class="fas fa-info-circle"></i>
                                     Sumber Daya Manusia
                                 </a>
-                            </li>
+                            </li> -->
                         </ul>
                     </li>
                 <?php elseif (!empty($tentang_menu) && count($tentang_menu) == 1): ?>
@@ -101,7 +101,7 @@
                             if (!isset($CI->m_prodi)) {
                                 $CI->load->model('M_prodi', 'm_prodi');
                             }
-                            $program_studi_all = $CI->m_prodi->get_all_active(10); // Limit 10 untuk navbar
+                            $program_studi_all = $CI->m_prodi->get_all_active(20); // Limit 10 untuk navbar
                         }
                         ?>
 
@@ -161,7 +161,7 @@
                         <?php endif; ?>
                     </ul>
                 </li>
-                <li class="nav-item dropdown">
+                <!-- <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#features" id="facilitiesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                         <i class="fas fa-building me-1"></i>Fasilitas
                     </a>
@@ -184,7 +184,7 @@
                         }
                         ?>
 
-                        <!-- Featured Facilities -->
+
                         <?php if (!empty($featured_facilities_nav)): ?>
                             <li class="dropdown-header">Fasilitas Unggulan</li>
                             <?php foreach ($featured_facilities_nav as $facility): ?>
@@ -201,7 +201,7 @@
                             <?php endforeach; ?>
                         <?php endif; ?>
 
-                        <!-- Categories -->
+
                         <?php if (!empty($facility_categories)): ?>
                             <li>
                                 <hr class="dropdown-divider">
@@ -220,7 +220,7 @@
                                 <?php endif; ?>
                             <?php endforeach; ?>
                         <?php else: ?>
-                            <!-- Static fallback jika tidak ada data -->
+
                             <li><a class="dropdown-item" href="#"><i class="fas fa-procedures me-2" style="color: #007bff;"></i>Lab Keperawatan</a></li>
                             <li><a class="dropdown-item" href="#"><i class="fas fa-heartbeat me-2" style="color: #28a745;"></i>Lab Kebidanan</a></li>
                             <li><a class="dropdown-item" href="#"><i class="fas fa-hospital-alt me-2" style="color: #dc3545;"></i>Rumah Sakit Pendidikan</a></li>
@@ -233,7 +233,7 @@
                         <li><a class="dropdown-item" href="<?= site_url('facilities') ?>"><i class="fas fa-list me-2"></i>Semua Fasilitas</a></li>
                         <li><a class="dropdown-item" href="<?= site_url('facilities') ?>?featured=1"><i class="fas fa-star me-2"></i>Fasilitas Unggulan</a></li>
                     </ul>
-                </li>
+                </li> -->
 
                 <li class="nav-item">
                     <!-- <a class="nav-link" href="#news"> -->
