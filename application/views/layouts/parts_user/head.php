@@ -1,6 +1,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title><?php echo $title; ?></title>
+<meta name="description" content="Informasi resmi pendaftaran mahasiswa baru (Sipenmaru) Poltekkes Kemenkes Jakarta III">
+
+<meta name="keywords" content="Poltekkes, Poltekkes Jakarta 3, Sipenmaru Poltekkes, Pendaftaran Poltekkes Jakarta III, Poltekkes Kemenkes Jakarta 3">
+<meta name="keywords" content="poltekkes">
+<meta name="keywords" content="poltekkes jakarta 3">
+<meta name="keywords" content="poltekkes jakarta">
+<meta name="keywords" content="jakarta 3">
+<meta name="keywords" content="poltekkes 3">
+<meta name="keywords" content="poltekkes jati">
+<meta name="keywords" content="spmb poltekkes">
+<meta name="keywords" content="spmb poltekkes jakarta 3">
+<meta name="keywords" content="spmb poltekkes jakarta">
+<meta name="keywords" content="spmb jakarta 3">
+<meta name="keywords" content="spmb kemenkes">
+<meta name="keywords" content="spmb poltekkes jati">
+<meta name="keywords" content="spmb poltekkes kemenkes">
+<meta name="keywords" content="spmb kemenkes jakarta 3">
+<meta name="keywords" content="spmb">
+<meta name="keywords" content="penerimaan mahasiswa baru">
+<meta name="keywords" content="penerimaan mahasiswa baru poltekkes">
+<meta name="keywords" content="penerimaan mahasiswa baru poltekkes jakarta 3">
+<meta name="keywords" content="penerimaan mahasiswa baru poltekkes jakarta">
+<meta name="keywords" content="penerimaan mahasiswa baru jakarta 3">
+<meta name="keywords" content="penerimaan mahasiswa baru kemenkes">
+<meta name="keywords" content="penerimaan mahasiswa baru poltekkes jati">
+
 <!-- Preload critical resources -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
@@ -1685,12 +1711,46 @@
         letter-spacing: 1px;
         border: none;
         transition: all 0.3s ease;
+        position: relative;
     }
 
     .btn-cta:hover {
         background: var(--secondary-color);
         transform: translateY(-2px);
         box-shadow: 0 8px 25px rgba(0, 185, 173, 0.4);
+    }
+
+    /* Badge fallback teks "Dibuka" di pojok kanan atas tombol CTA */
+    .btn-cta::after {
+        content: "Dibuka";
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        background-color: #E74C3C;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 2px 10px;
+        border-radius: 999px;
+        letter-spacing: 0.5px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        pointer-events: none;
+        z-index: 2;
+    }
+
+    /* Jika GIF tersedia, override fallback menjadi GIF */
+    html.has-cta-gif .btn-cta::after {
+        content: "";
+        width: 72px;
+        height: 28px;
+        background-image: url('<?= base_url('assets/img/dibuka.gif') ?>');
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        border: none;
+        padding: 0;
+        box-shadow: none;
     }
 
     /* Footer */
@@ -1862,6 +1922,71 @@
         transform: scale(1.1);
     }
 
+    /* Styling Tombol Floating */
+    .float-wa {
+        position: fixed;
+        width: 60px;
+        height: 60px;
+        bottom: 40px;
+        right: 40px;
+        background-color: #25d366;
+        color: #FFF;
+        border-radius: 50px;
+        text-align: center;
+        box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+        transition: all 0.3s ease;
+    }
+
+    /* Efek Hover (Perbesar sedikit saat kursor lewat) */
+    .float-wa:hover {
+        transform: scale(1.1);
+        background-color: #128C7E;
+    }
+
+    /* Tooltip (Teks kecil di samping tombol) */
+    .tooltip-wa {
+        visibility: hidden;
+        width: 140px;
+        background-color: #333;
+        color: #fff;
+        text-align: center;
+        border-radius: 6px;
+        padding: 5px;
+        position: absolute;
+        z-index: 1;
+        right: 75px;
+        top: 15px;
+        opacity: 0;
+        transition: opacity 0.3s;
+        font-family: Arial, sans-serif;
+        font-size: 12px;
+    }
+
+    .float-wa:hover .tooltip-wa {
+        visibility: visible;
+        opacity: 1;
+    }
+
+    /* Animasi Denyut (Pulse) agar lebih terlihat */
+    @keyframes pulse-wa {
+        0% {
+            box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+        }
+
+        70% {
+            box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+        }
+
+        100% {
+            box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+        }
+    }
+
+    .float-wa {
+        animation: pulse-wa 2s infinite;
+    }
+
     @media (max-width: 991.98px) {
         .navbar #languageDropdown {
             margin-top: 0.5rem;
@@ -1873,5 +1998,22 @@
         }
     }
 </style>
+<script>
+    // Deteksi ketersediaan GIF badge dan aktifkan override jika tersedia
+    (function() {
+        try {
+            var img = new Image();
+            img.onload = function() {
+                document.documentElement.classList.add('has-cta-gif');
+            };
+            img.onerror = function() {
+                // Tetap pakai fallback teks "Dibuka"
+            };
+            img.src = '<?= base_url('assets/img/dibuka.gif') ?>';
+        } catch (e) {
+            // Abaikan jika environment tidak mendukung
+        }
+    })();
+</script>
 <!-- Announcement Section CSS -->
 <link rel="stylesheet" href="<?php echo base_url('assets/css/announcement-section.css'); ?>"">

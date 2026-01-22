@@ -558,7 +558,7 @@
 
 <!-- View File Modal -->
 <div class="modal fade" id="viewModal" tabindex="-1" aria-labelledby="viewModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable ">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="viewModalLabel">
@@ -605,7 +605,7 @@
                     const ext = data.file_extension.toLowerCase();
 
                     if (ext === 'pdf') {
-                        fileContent.innerHTML = `<embed src="${data.file_url}" type="application/pdf" />`;
+                        fileContent.innerHTML = `<embed src="${data.file_url}" type="application/pdf" style="width: 100%; height: 600px;" />`;
                     } else if (['jpg', 'jpeg', 'png', 'gif', 'webp'].includes(ext)) {
                         fileContent.innerHTML = `<img src="${data.file_url}" alt="${fileName}" />`;
                     } else if (ext === 'txt') {

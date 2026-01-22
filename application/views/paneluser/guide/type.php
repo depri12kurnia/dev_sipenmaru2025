@@ -4,7 +4,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
 /**
  * Default type (jaga-jaga kalau controller lupa kirim)
  */
-$type = isset($type) ? $type : 'mandiri';
+$type = isset($type) ? $type : 'prestasi';
 ?>
 <style>
     .summernote-content p {
@@ -24,7 +24,9 @@ $type = isset($type) ? $type : 'mandiri';
 
 
 <div class="container py-5">
-
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Jalur SPMB Poltekkes</h2>
+    </div>
     <!-- NAV TAB -->
     <ul class="nav nav-pills mb-4 justify-content-center" role="tablist">
 
@@ -45,10 +47,18 @@ $type = isset($type) ? $type : 'mandiri';
         </li>
 
         <li class="nav-item" role="presentation">
-            <a class="nav-link <?= $type === 'mandiri' ? 'active' : '' ?>"
-                href="<?= site_url('registration_guide/type/mandiri') ?>"
-                aria-current="<?= $type === 'mandiri' ? 'page' : 'false' ?>">
-                Mandiri
+            <a class="nav-link <?= $type === 'mandiri_rpl' ? 'active' : '' ?>"
+                href="<?= site_url('registration_guide/type/mandiri_rpl') ?>"
+                aria-current="<?= $type === 'mandiri_rpl' ? 'page' : 'false' ?>">
+                Mandiri RPL
+            </a>
+        </li>
+
+        <li class="nav-item" role="presentation">
+            <a class="nav-link <?= $type === 'mandiri_reg' ? 'active' : '' ?>"
+                href="<?= site_url('registration_guide/type/mandiri_reg') ?>"
+                aria-current="<?= $type === 'mandiri_reg' ? 'page' : 'false' ?>">
+                Mandiri Reguler
             </a>
         </li>
 
@@ -59,6 +69,8 @@ $type = isset($type) ? $type : 'mandiri';
         <h2 class="fw-bold">Petunjuk Proses Pendaftaran</h2>
         <p class="text-muted">
             Ikuti langkah-langkah berikut untuk menyelesaikan pendaftaran peserta
+            pada jalur <?= ucfirst(str_replace('_', ' ', $type)) ?>.</br>
+            Pilih jalur sesuai dengan tujuan anda klik tab di atas.
         </p>
     </div>
 
@@ -101,7 +113,9 @@ $type = isset($type) ? $type : 'mandiri';
             <h2>Bergabunglah dengan Keluarga Besar <br>Poltekkes Kemenkes Jakarta III</h2>
             <p>Wujudkan cita-cita mulia Anda menjadi tenaga kesehatan profesional yang berkompeten</p>
             <a href="https://euis.poltekkesjakarta3.ac.id/" target="_blank" class="btn btn-cta">Daftar SPMB Prestasi</a>
-            <a href="https://spmb-poltekkes.kemkes.go.id/" target="_blank" class="btn btn-cta">Daftar SPMB Bersama</a>
+            <!-- <a href="https://spmb-poltekkes.kemkes.go.id/" target="_blank" class="btn btn-cta">Daftar SPMB Bersama</a> -->
+            <a href="https://euis.poltekkesjakarta3.ac.id/" target="_blank" class="btn btn-cta">Daftar SPMB Mandiri RPL</a>
+            <!-- <a href="https://euis.poltekkesjakarta3.ac.id/" target="_blank" class="btn btn-cta">Daftar SPMB Mandiri Reguler</a> -->
         </div>
     </div>
 </section>

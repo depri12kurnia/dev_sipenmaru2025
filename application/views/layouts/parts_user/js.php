@@ -201,3 +201,8 @@
         console.error('JavaScript Error:', e.error);
     });
 </script>
+
+<a href="https://wa.me/6281113102256?text=Halo%20Admin%20Poltekkes%20Jakarta%203,%20saya%20ingin%20tanya%20tentang%20SPMB" class="float-wa" target="_blank">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp Admin" width="60" height="60">
+    <span class="tooltip-wa">Tanya SPMB</span>
+</a>

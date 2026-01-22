@@ -139,6 +139,31 @@
                               </p>
                           </a>
                       </li>
+                      <li class="nav-item">
+                          <a href="<?php echo base_url('admin/menu_categories'); ?>" class="nav-link <?= ($this->uri->segment(1) == 'admin') && $this->uri->segment(2) == 'menu_categories' ? 'active' : ''; ?>">
+                              <i class="nav-icon fas fa-list"></i>
+                              <p>
+                                  Master Menu Categories
+                              </p>
+                          </a>
+                      </li>
+                      <li class="nav-item">
+                          <a href="<?php echo base_url('admin/menu_items'); ?>" class="nav-link <?= ($this->uri->segment(1) == 'admin') && $this->uri->segment(2) == 'menu_items' ? 'active' : ''; ?>">
+                              <i class="nav-icon fas fa-list"></i>
+                              <p>
+                                  Master Menu Items
+                              </p>
+                          </a>
+                      </li>
+                      <li class="nav-header">Registration Guides</li>
+                      <li class="nav-item">
+                          <a href="<?php echo base_url('admin/registration_guide'); ?>" class="nav-link <?= ($this->uri->segment(1) == 'admin') && $this->uri->segment(2) == 'registration_guide' ? 'active' : ''; ?>">
+                              <i class="nav-icon fas fa-list-ol"></i>
+                              <p>
+                                  Petunjuk Pendaftaran
+                              </p>
+                          </a>
+                      </li>
                       <li class="nav-header">Media</li>
                       <li class="nav-item">
                           <a href="<?php echo base_url('admin/sliders'); ?>" class="nav-link <?= ($this->uri->segment(1) == 'admin') && $this->uri->segment(2) == 'sliders' ? 'active' : ''; ?>">
@@ -190,32 +215,7 @@
                               </p>
                           </a>
                       </li>
-                      <li class="nav-header">Menu</li>
-                      <li class="nav-item">
-                          <a href="<?php echo base_url('admin/menu_categories'); ?>" class="nav-link <?= ($this->uri->segment(1) == 'admin') && $this->uri->segment(2) == 'menu_categories' ? 'active' : ''; ?>">
-                              <i class="nav-icon fas fa-list"></i>
-                              <p>
-                                  Master Menu Categories
-                              </p>
-                          </a>
-                      </li>
-                      <li class="nav-item">
-                          <a href="<?php echo base_url('admin/menu_items'); ?>" class="nav-link <?= ($this->uri->segment(1) == 'admin') && $this->uri->segment(2) == 'menu_items' ? 'active' : ''; ?>">
-                              <i class="nav-icon fas fa-list"></i>
-                              <p>
-                                  Master Menu Items
-                              </p>
-                          </a>
-                      </li>
-                      <li class="nav-header">Registration Guides</li>
-                      <li class="nav-item">
-                          <a href="<?php echo base_url('admin/registration_guide'); ?>" class="nav-link <?= ($this->uri->segment(1) == 'admin') && $this->uri->segment(2) == 'registration_guide' ? 'active' : ''; ?>">
-                              <i class="nav-icon fas fa-list-ol"></i>
-                              <p>
-                                  Petunjuk Pendaftaran
-                              </p>
-                          </a>
-                      </li>
+
                       <li class="nav-header">Administrator</li>
                       <li class="nav-item">
                           <a href="<?php echo base_url('admin/users'); ?>" class="nav-link <?= ($this->uri->segment(1) == 'admin') && $this->uri->segment(2) == 'users' ? 'active' : ''; ?>">

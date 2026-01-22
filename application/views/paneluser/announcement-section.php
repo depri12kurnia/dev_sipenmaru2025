@@ -9,7 +9,7 @@
         <div class="row g-4">
             <?php if (!empty($announcements)): ?>
                 <?php foreach ($announcements as $index => $announcement): ?>
-                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="<?= ($index + 1) * 100 ?>">
+                    <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="<?= ($index + 1) * 100 ?>">
                         <div class="announcement-card">
                             <div class="announcement-icon">
                                 <i class="<?= htmlspecialchars($announcement->icon) ?>"></i>
@@ -18,11 +18,11 @@
                             <h4 class="announcement-title"><?= htmlspecialchars($announcement->title) ?></h4>
                             <p class="announcement-subtitle"><?= htmlspecialchars($announcement->subtitle) ?></p>
 
-                            <?php if (!empty($announcement->description)): ?>
+                            <!-- <?php if (!empty($announcement->description)): ?>
                                 <div class="announcement-meta">
                                     <?= htmlspecialchars(character_limiter($announcement->description, 30)) ?>
                                 </div>
-                            <?php endif; ?>
+                            <?php endif; ?> -->
 
                             <div class="announcement-items">
                                 <?php

@@ -2,6 +2,19 @@
 <html lang="id">
 
 <head>
+    <!-- GA4 -->
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QNHWMFMGFY"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+
+        gtag('config', 'G-QNHWMFMGFY');
+    </script>
     <?php $this->load->view('layouts/parts_user/head'); ?>
 </head>
 

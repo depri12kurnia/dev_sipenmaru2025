@@ -26,7 +26,7 @@ class Registration_guide extends CI_Controller
     public function type($type = 'prestasi')
     {
         // Validasi type
-        if (!in_array($type, ['prestasi', 'bersama', 'mandiri'])) {
+        if (!in_array($type, ['prestasi', 'bersama', 'mandiri_rpl', 'mandiri_reg'])) {
             show_404();
         }
 
@@ -37,7 +37,8 @@ class Registration_guide extends CI_Controller
         $title_map = [
             'prestasi' => 'Petunjuk Pendaftaran Jalur Prestasi',
             'bersama'  => 'Petunjuk Pendaftaran Jalur Bersama',
-            'mandiri'  => 'Petunjuk Pendaftaran Jalur Mandiri'
+            'mandiri_rpl'  => 'Petunjuk Pendaftaran Jalur Mandiri RPL',
+            'mandiri_reg'  => 'Petunjuk Pendaftaran Jalur Mandiri Reguler'
         ];
 
         $data['title'] = $title_map[$type];

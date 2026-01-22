@@ -263,7 +263,7 @@
             }
         });
 
-        // Initialize DataTable with client-side processing for debugging
+        // Initialize DataTable (client-side)
         var table = $('#itemsTable').DataTable({
             "processing": false,
             "serverSide": false,
@@ -282,24 +282,65 @@
             ]
         });
 
-        // Note: CSRF token refresh removed to avoid 404 errors
-        // DataTables will handle CSRF via form data automatically
+        // Custom filter: gunakan pilihan kategori (berdasarkan teks option) dan status (Aktif/Nonaktif)
+        $.fn.dataTable.ext.search.push(function(settings, data, dataIndex) {
+            // Batasi hanya untuk tabel ini
+            if (settings.nTable && settings.nTable.id !== 'itemsTable') return true;
 
-        // Filter functionality
-        $('#applyFilter').click(function() {
+            var selectedCatId = $('#categoryFilter').val();
+            var selectedStatus = $('#statusFilter').val();
+
+            var rowNode = table.row(dataIndex).node();
+            if (!rowNode) return true;
+
+            // Kolom: 0-ID,1-Judul,2-Kategori,3-Slug,4-Urutan,5-Status,6-Tanggal,7-Aksi
+            var categoryText = $('td:eq(2)', rowNode).text().trim();
+            var statusText = $('td:eq(5)', rowNode).text().trim();
+
+            var passCat = true;
+            var passStatus = true;
+
+            if (selectedCatId) {
+                var selectedCatName = $('#categoryFilter option:selected').text().trim();
+                // Cocokkan teks kategori baris dengan teks option terpilih
+                passCat = categoryText === selectedCatName || categoryText.indexOf(selectedCatName) !== -1;
+            }
+
+            if (selectedStatus !== '') {
+                var expectedStatusText = selectedStatus === '1' ? 'Aktif' : 'Nonaktif';
+                passStatus = statusText.indexOf(expectedStatusText) !== -1;
+            }
+
+            return passCat && passStatus;
+        });
+
+        // Trigger filter ketika tombol diklik atau nilai berubah
+        $('#applyFilter').on('click', function() {
+            table.draw();
+        });
+        $('#categoryFilter, #statusFilter').on('change', function() {
             table.draw();
         });
 
-        $('#resetFilter').click(function() {
+        $('#resetFilter').off('click').on('click', function() {
             $('#categoryFilter').val('');
             $('#statusFilter').val('');
             table.draw();
         });
 
-        // Auto-apply filter on category change (if from URL parameter)
+        // Filter functionality handled above with .on + .off to avoid duplicates
+
+        // Auto-apply filter on category (from URL parameter)
         <?php if ($this->input->get('category')): ?>
             table.draw();
         <?php endif; ?>
+
+        // Set status from URL parameter if present, then draw
+        var statusFromQuery = '<?= ($this->input->get('status') !== null) ? $this->input->get('status') : '' ?>';
+        if (statusFromQuery !== '') {
+            $('#statusFilter').val(statusFromQuery);
+            table.draw();
+        }
     });
 
     // View detail function

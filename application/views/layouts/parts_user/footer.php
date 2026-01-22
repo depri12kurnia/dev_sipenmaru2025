@@ -6,11 +6,11 @@
                 <h5>SPMB</h5>
                 <p>Poltekkes Kemenkes Jakarta III Membangun generasi tenaga kesehatan profesional dengan dedikasi tinggi untuk melayani masyarakat.</p>
                 <div class="d-flex gap-3">
-                    <a href="#"><i class="fab fa-whatsapp"></i></a>
-                    <a href="#"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#"><i class="fab fa-youtube"></i></a>
-                    <a href="#"><i class="fab fa-instagram"></i></a>
-                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://wa.me/6281113102256"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.facebook.com/POLTEKKES.JAKARTA3"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.youtube.com/channel/UChzyWfEnnmomSdNLkt6Iutw"><i class="fab fa-youtube"></i></a>
+                    <a href="https://www.instagram.com/polkesjakarta3"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@poltekkesjakarta3"><i class="fab fa-tiktok"></i></a>
                 </div>
             </div>
             <div class="col-lg-3 col-md-6">
@@ -38,8 +38,6 @@
                     <li><a href="#">Pendaftaran SPMB Prestasi</a></li>
                     <li><a href="#">Pendaftaran SPMB Bersama</a></li>
                     <li><a href="#">Pendaftaran SPMB RPL/Profesi</a></li>
-                    <li><a href="#">Portal Akademik</a></li>
-                    <li><a href="#">E-Learning</a></li>
                 </ul>
             </div>
             <div class="col-lg-3 col-md-6">

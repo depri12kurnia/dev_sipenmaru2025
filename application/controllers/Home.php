@@ -39,7 +39,7 @@ class Home extends CI_Controller
 	public function index()
 	{
 		$data['website'] = $this->M_settings->get_all_settings();
-		$data['title'] = 'Selamat Datang di Jurusan Poltekkes Kemenkes Jakarta';
+		$data['title'] = 'SPMB Poltekkes Kemenkes Jakarta III';
 
 		// Data Pengumuman untuk homepage
 		$data['announcements'] = $this->M_announcements->get_for_display();
@@ -82,7 +82,7 @@ class Home extends CI_Controller
 		if (!$slug) {
 			// Tampilkan daftar semua program studi
 			$data['website'] = $this->M_settings->get_all_settings();
-			$data['title'] = 'Program Studi - Fakultas Kesehatan';
+			$data['title'] = 'Program Studi';
 			$data['program_studi_all'] = $this->M_prodi->get_all_active();
 			$data['program_studi_by_jenjang'] = [
 				'D3' => $this->M_prodi->get_by_jenjang('D3'),
@@ -100,7 +100,7 @@ class Home extends CI_Controller
 			}
 
 			$data['website'] = $this->M_settings->get_all_settings();
-			$data['title'] = $prodi->nama_prodi . ' - Fakultas Kesehatan';
+			$data['title'] = $prodi->nama_prodi . ' - SPMB Poltekkes Kemenkes Jakarta';
 			$data['prodi'] = $prodi;
 			$data['related_prodi'] = $this->M_prodi->get_related($prodi->jenjang, $prodi->id, 3);
 

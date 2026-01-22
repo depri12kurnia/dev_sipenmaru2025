@@ -12,10 +12,6 @@
                                 <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
                                     <h1><?= !empty($slider->title) ? htmlspecialchars($slider->title) : 'Fakultas Kesehatan' ?></h1>
                                     <p>Membangun generasi tenaga kesehatan profesional yang kompeten dan berjiwa sosial tinggi. Bergabunglah dengan kami untuk memberikan pelayanan kesehatan terbaik bagi masyarakat!</p>
-                                    <div class="hero-buttons">
-                                        <a href="#programs" class="btn btn-hero btn-primary">Daftar Sekarang</a>
-                                        <a href="#news" class="btn btn-hero btn-outline">Info Pendaftaran</a>
-                                    </div>
                                 </div>
                             </div>
                             <div class="col-lg-5 col-md-4 d-none d-md-block">
@@ -301,8 +297,7 @@
         <div data-aos="fade-up">
             <h2>Bergabunglah dengan Keluarga Besar <br>Poltekkes Kemenkes Jakarta III</h2>
             <p>Wujudkan cita-cita mulia Anda menjadi tenaga kesehatan profesional yang berkompeten</p>
-            <a href="https://euis.poltekkesjakarta3.ac.id/" target="_blank" class="btn btn-cta">Daftar SPMB Prestasi</a>
-            <a href="https://spmb-poltekkes.kemkes.go.id/" target="_blank" class="btn btn-cta">Daftar SPMB Bersama</a>
+            <a href="<?php echo site_url('registration_guide'); ?>" class="btn btn-cta">Daftar Sekarang</a>
         </div>
     </div>
 </section>

@@ -175,7 +175,7 @@ class Registration_guide extends CI_Controller
             $data['status'] = FALSE;
         }
 
-        if (!in_array($this->input->post('type'), ['prestasi', 'bersama', 'mandiri'])) {
+        if (!in_array($this->input->post('type'), ['prestasi', 'bersama', 'mandiri_rpl', 'mandiri_reg'])) {
             $data['inputerror'][] = 'type';
             $data['error_string'][] = 'Jalur tidak valid';
             $data['status'] = FALSE;

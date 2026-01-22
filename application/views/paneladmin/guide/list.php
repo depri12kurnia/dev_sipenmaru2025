@@ -30,7 +30,8 @@
                     <option value="">Semua Jalur</option>
                     <option value="prestasi">Prestasi</option>
                     <option value="bersama">Bersama</option>
-                    <option value="mandiri">Mandiri</option>
+                    <option value="mandiri-rpl">Mandiri RPL</option>
+                    <option value="mandiri-reg">Mandiri Reguler</option>
                 </select>
             </div>
 
@@ -95,7 +96,8 @@
                         <select name="type" class="form-control">
                             <option value="prestasi">Prestasi</option>
                             <option value="bersama">Bersama</option>
-                            <option value="mandiri">Mandiri</option>
+                            <option value="mandiri_rpl">Mandiri RPL</option>
+                            <option value="mandiri_reg">Mandiri Reguler</option>
                         </select>
                     </div>
 

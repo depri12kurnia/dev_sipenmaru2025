@@ -130,6 +130,12 @@
                         <li><a class="dropdown-item" href="#"><i class="fas fa-info-circle me-2"></i>Info Pendaftaran</a></li>
                     </ul>
                 </li>
+                <li class="nav-item">
+                    <!-- <a class="nav-link" href="#news"> -->
+                    <a class="nav-link" href="<?= site_url('registration_guide') ?>">
+                        <i class="fas fa-info-circle me-1"></i>Petunjuk Pendaftaran
+                    </a>
+                </li>
                 <?php
                 // Load academic menu items dynamically
                 if (!isset($persyaratan_menu) || empty($persyaratan_menu)) {
