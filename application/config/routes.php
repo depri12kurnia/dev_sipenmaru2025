@@ -158,3 +158,6 @@ $route['downloads/download/(:num)'] = 'downloads/download/$1';
 // Guide Routes (Frontend)
 $route['registration_guide'] = 'registration_guide';
 $route['registration_guide/(:any)'] = 'registration_guide/type/$1';
+
+// Sitemap route
+$route['sitemap.xml'] = 'Sitemap_builder/generate_full';

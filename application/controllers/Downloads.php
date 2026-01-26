@@ -169,7 +169,23 @@ class Downloads extends CI_Controller
             show_404();
         }
 
-        force_download($file_path, $download->name);
+        // Read file contents and send with a proper filename
+        $data = @file_get_contents($file_path);
+        if ($data === false) {
+            show_404();
+        }
+
+        // Prefer friendly name if provided, but ensure extension is kept
+        $download_name = $download->name_files; // default to actual filename
+        if (!empty($download->name)) {
+            $download_name = $download->name;
+            $ext = pathinfo($download->name_files, PATHINFO_EXTENSION);
+            if (pathinfo($download_name, PATHINFO_EXTENSION) === '' && !empty($ext)) {
+                $download_name .= '.' . $ext;
+            }
+        }
+
+        force_download($download_name, $data);
     }
 
     /**
@@ -210,12 +226,33 @@ class Downloads extends CI_Controller
 
             // Output file for viewing
             header('Content-Type: ' . $mime_type);
-            header('Content-Disposition: inline; filename="' . $download->name . '"');
+            // Prefer friendly name if provided; ensure extension present
+            $download_name = $download->name_files; // default to actual filename
+            if (!empty($download->name)) {
+                $download_name = $download->name;
+                $ext = pathinfo($download->name_files, PATHINFO_EXTENSION);
+                if (pathinfo($download_name, PATHINFO_EXTENSION) === '' && !empty($ext)) {
+                    $download_name .= '.' . $ext;
+                }
+            }
+            header('Content-Disposition: inline; filename="' . $download_name . '"');
             header('Content-Length: ' . filesize($file_path));
             readfile($file_path);
         } else {
-            // If not viewable, force download instead
-            force_download($file_path, $download->name);
+            // If not viewable, force download instead with correct parameters
+            $data = @file_get_contents($file_path);
+            if ($data === false) {
+                show_404();
+            }
+            $download_name = $download->name_files; // default
+            if (!empty($download->name)) {
+                $download_name = $download->name;
+                $ext = pathinfo($download->name_files, PATHINFO_EXTENSION);
+                if (pathinfo($download_name, PATHINFO_EXTENSION) === '' && !empty($ext)) {
+                    $download_name .= '.' . $ext;
+                }
+            }
+            force_download($download_name, $data);
         }
     }
 
@@ -241,7 +278,9 @@ class Downloads extends CI_Controller
         }
 
         $file_extension = pathinfo($file_path, PATHINFO_EXTENSION);
-        $file_url = base_url('public/uploads/files/' . $download->name_files);
+        // Encode filename for safe URL usage (handle spaces and special chars)
+        $encoded_name = str_replace('%2F', '/', rawurlencode($download->name_files));
+        $file_url = base_url('public/uploads/files/' . $encoded_name);
 
         // List of viewable formats
         $viewable_formats = array('pdf', 'txt', 'jpg', 'jpeg', 'png', 'gif', 'webp');

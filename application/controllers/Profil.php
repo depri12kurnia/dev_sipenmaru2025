@@ -26,7 +26,6 @@ class Profil extends CI_Controller
         $config['upload_path'] = './public/photos/';
         $config['allowed_types'] = 'jpg|jpeg|png|gif';
         $config['max_size'] = 2048; // 2MB
-        $config['encrypt'] = TRUE;
 
         $this->load->library('upload', $config);
 

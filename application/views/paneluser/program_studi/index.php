@@ -40,18 +40,7 @@
                     </p>
 
                     <div class="hero-actions mb-5">
-                        <a href="<?= site_url('pendaftaran') ?>" class="btn btn-outline-light btn-lg rounded-pill px-4 py-3 shadow-lg hover-lift">
-                            <i class="fas fa-user-plus me-2"></i>Daftar Sekarang Jalur SPMB Prestasi
-                        </a>
-                        <a href="<?= site_url('pendaftaran') ?>" class="btn btn-outline-light btn-lg rounded-pill px-4 py-3 shadow-lg hover-lift">
-                            <i class="fas fa-user-plus me-2"></i>Daftar Sekarang Jalur Mandiri SPMB RPL
-                        </a>
-                        <a href="<?= site_url('pendaftaran') ?>" class="btn btn-outline-light btn-lg rounded-pill px-4 py-3 shadow-lg hover-lift">
-                            <i class="fas fa-user-plus me-2"></i>Daftar Sekarang Jalur SPMB Bersama
-                        </a>
-                        <a href="<?= site_url('pendaftaran') ?>" class="btn btn-outline-light btn-lg rounded-pill px-4 py-3 shadow-lg hover-lift">
-                            <i class="fas fa-user-plus me-2"></i>Daftar Sekarang Jalur SPMB Mandiri Reguler
-                        </a>
+
                     </div>
                 </div>
 
@@ -164,13 +153,13 @@
                         <p class="text-muted fs-5 lh-lg mb-0">Program studi unggulan yang menjadi kebanggaan institusi dengan fasilitas terdepan, kurikulum terintegrasi industri, dan track record lulusan yang cemerlang.</p>
                     </div>
                 </div>
-                <div class="col-lg-4 text-lg-end" data-aos="fade-left">
+                <!-- <div class="col-lg-4 text-lg-end" data-aos="fade-left">
                     <a href="<?= site_url('program-studi/unggulan') ?>" class="btn btn-outline-primary btn-lg rounded-pill px-4 py-3 shadow-sm hover-lift">
                         <i class="fas fa-star me-2"></i>
                         Lihat Semua Unggulan
                         <i class="fas fa-arrow-right ms-2"></i>
                     </a>
-                </div>
+                </div> -->
             </div>
 
             <div class="row g-4">

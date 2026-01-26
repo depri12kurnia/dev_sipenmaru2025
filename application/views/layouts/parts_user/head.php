@@ -253,6 +253,13 @@
         box-shadow: 0 4px 15px rgba(0, 185, 173, 0.3);
     }
 
+    /* Sticky-top: ensure sticky on all breakpoints */
+    .sticky-top {
+        position: sticky;
+        top: 0;
+        z-index: 1020;
+    }
+
     /* Enhanced Cards */
     .card {
         transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
@@ -1744,7 +1751,6 @@
         content: "";
         width: 72px;
         height: 28px;
-        background-image: url('<?= base_url('assets/img/dibuka.gif') ?>');
         background-size: contain;
         background-repeat: no-repeat;
         background-position: center;
@@ -1998,22 +2004,6 @@
         }
     }
 </style>
-<script>
-    // Deteksi ketersediaan GIF badge dan aktifkan override jika tersedia
-    (function() {
-        try {
-            var img = new Image();
-            img.onload = function() {
-                document.documentElement.classList.add('has-cta-gif');
-            };
-            img.onerror = function() {
-                // Tetap pakai fallback teks "Dibuka"
-            };
-            img.src = '<?= base_url('assets/img/dibuka.gif') ?>';
-        } catch (e) {
-            // Abaikan jika environment tidak mendukung
-        }
-    })();
-</script>
+
 <!-- Announcement Section CSS -->
-<link rel="stylesheet" href="<?php echo base_url('assets/css/announcement-section.css'); ?>"">
+<link rel="stylesheet" href="<?php echo base_url('assets/css/announcement-section.css'); ?>">

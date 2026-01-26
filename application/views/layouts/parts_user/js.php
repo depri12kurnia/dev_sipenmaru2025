@@ -198,7 +198,8 @@
 
     // Global error handler untuk mencegah error JavaScript
     window.addEventListener('error', function(e) {
-        console.error('JavaScript Error:', e.error);
+        const msg = (e && (e.message || e.error)) || e;
+        console.error('JavaScript Error:', msg);
     });
 </script>
 

@@ -51,12 +51,14 @@ class M_dashboard extends CI_Model
 
         // Fallback: count distinct jenjang from program_studi table as departments
         try {
-            $this->db->select('DISTINCT jenjang');
+            $this->db->distinct();
+            $this->db->select('jenjang');
             $this->db->from('program_studi');
             $this->db->where('jenjang IS NOT NULL');
             $this->db->where('jenjang !=', '');
             $this->db->where('status', 'aktif');
-            return $this->db->count_all_results();
+            $query = $this->db->get();
+            return $query->num_rows();
         } catch (Exception $e) {
             return 0;
         }

@@ -32,11 +32,25 @@
                         <i class="fas fa-home me-1"></i>Beranda
                     </a>
                 </li>
-                <li class="nav-item">
-                    <!-- <a class="nav-link" href="#news"> -->
-                    <a class="nav-link" href="<?= site_url('news') ?>">
-                        <i class="fas fa-newspaper me-1"></i>Berita
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="beritaDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-newspaper me-1"></i>Informasi
                     </a>
+                    <ul class="dropdown-menu" aria-labelledby="beritaDropdown">
+                        <li>
+                            <a class="dropdown-item" href="<?= site_url('news') ?>">
+                                <i class="fas fa-newspaper"></i>
+                                Berita
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="<?= site_url('pengumuman') ?>">
+                                <i class="fas fa-newspaper"></i>
+                                Pengumuman
+                            </a>
+                        </li>
+                    </ul>
                 </li>
                 <?php
                 // Load tentang menu items dynamically
@@ -91,7 +105,7 @@
 
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#programs" id="programsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        <i class="fas fa-graduation-cap me-1"></i>Program Studi
+                        <i class="fas fa-graduation-cap me-1"></i>Prodi
                     </a>
                     <ul class="dropdown-menu" aria-labelledby="programsDropdown">
                         <?php
@@ -127,13 +141,13 @@
                             <hr class="dropdown-divider">
                         </li>
                         <li><a class="dropdown-item" href="<?= site_url('program-studi') ?>"><i class="fas fa-list me-2"></i>Semua Program Studi</a></li>
-                        <li><a class="dropdown-item" href="#"><i class="fas fa-info-circle me-2"></i>Info Pendaftaran</a></li>
+                        <li><a class="dropdown-item" href="<?= site_url('registration_guide') ?>"><i class="fas fa-info-circle me-2"></i>Info Pendaftaran</a></li>
                     </ul>
                 </li>
                 <li class="nav-item">
                     <!-- <a class="nav-link" href="#news"> -->
                     <a class="nav-link" href="<?= site_url('registration_guide') ?>">
-                        <i class="fas fa-info-circle me-1"></i>Petunjuk Pendaftaran
+                        <i class="fas fa-info-circle me-1"></i>Alur Pendaftaran
                     </a>
                 </li>
                 <?php

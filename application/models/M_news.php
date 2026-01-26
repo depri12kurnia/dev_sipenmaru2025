@@ -159,7 +159,8 @@ class M_news extends CI_Model
 
     public function get_authors()
     {
-        $this->db->select('DISTINCT users.id, users.username');
+        $this->db->distinct();
+        $this->db->select('users.id, users.username');
         $this->db->from($this->table);
         $this->db->join('users', 'users.id = news.author');
         $query = $this->db->get();
@@ -404,9 +405,11 @@ class M_news extends CI_Model
         $this_month = $this->db->count_all_results($this->table);
 
         // Total categories with news
-        $this->db->select('DISTINCT news.category_id');
+        $this->db->distinct();
+        $this->db->select('news.category_id');
         $this->db->where('news.status', 'published');
-        $categories_with_news = $this->db->count_all_results($this->table);
+        $query = $this->db->get($this->table);
+        $categories_with_news = $query->num_rows();
 
         // Total views (if views column exists)
         $this->db->select_sum('news.views');

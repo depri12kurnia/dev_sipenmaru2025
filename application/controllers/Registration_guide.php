@@ -8,6 +8,7 @@ class Registration_guide extends CI_Controller
     {
         parent::__construct();
         $this->load->model('M_registration_guide');
+        $this->load->model('M_prodi', 'm_prodi');
         $this->load->helper(['url']);
     }
 
@@ -32,6 +33,7 @@ class Registration_guide extends CI_Controller
 
         $data['type']   = $type;
         $data['guides'] = $this->M_registration_guide->get_by_type($type);
+        $data['program_studi_all'] = $this->m_prodi->get_all_active(20);
 
         // Judul dinamis
         $title_map = [

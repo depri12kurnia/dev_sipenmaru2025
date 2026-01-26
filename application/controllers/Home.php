@@ -13,6 +13,7 @@ class Home extends CI_Controller
 		$this->load->model('M_sliders');
 		$this->load->model('M_facilities');
 		$this->load->model('M_announcements');
+		$this->load->model('M_pengumuman');
 		$this->load->helper(['text', 'url']);
 
 		// Check if lang parameter is set
@@ -43,7 +44,6 @@ class Home extends CI_Controller
 
 		// Data Pengumuman untuk homepage
 		$data['announcements'] = $this->M_announcements->get_for_display();
-
 		// Data Program Studi untuk homepage
 		$data['program_studi_featured'] = $this->M_prodi->get_featured(3); // 3 program studi featured
 		$data['program_studi_all'] = $this->M_prodi->get_all_active(); // Semua program studi aktif
@@ -62,7 +62,7 @@ class Home extends CI_Controller
 		];
 
 		// Data berita untuk homepage
-		$data['get_featured_news'] = $this->M_news->get_featured_news(3); // 3 berita unggulan
+		$data['get_featured_news'] = $this->M_news->get_featured_news(5); // 3 berita unggulan
 		$data['latest_news'] = $this->M_news->get_latest_news(6); // 6 berita terbaru
 
 		// Data slider untuk homepage
@@ -71,6 +71,7 @@ class Home extends CI_Controller
 		// Data fasilitas untuk homepage
 		$data['featured_facilities'] = $this->M_facilities->get_featured_facilities(6);
 		$data['facility_categories'] = $this->M_facilities->get_categories();
+		$data['pengumuman'] = $this->M_pengumuman->get_for_display(5);
 
 		$data['content'] = 'paneluser/home';
 		$this->load->view('layouts/user_layout', $data);

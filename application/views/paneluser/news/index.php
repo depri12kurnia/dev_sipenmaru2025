@@ -298,6 +298,7 @@
                     <?php foreach ($categories as $cat): ?>
                         <a href="<?= site_url('news/category/' . $cat->slug) ?>" class="btn btn-outline-secondary"><?= $cat->name ?></a>
                     <?php endforeach; ?>
+                    <a href="<?= site_url('pengumuman') ?>" class="btn btn-outline-secondary">Pengumuman</a>
                 </div>
             </div>
         </div>

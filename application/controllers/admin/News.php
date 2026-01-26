@@ -266,7 +266,7 @@ class News extends CI_Controller
     {
         $config['upload_path']   = './public/uploads/news/';
         $config['allowed_types'] = 'jpg|jpeg|png|gif';
-        $config['max_size']      = 2048; // Maksimum 2MB
+        $config['max_size']      = 5120; // Maksimum 5MB
         $config['file_name']     = time() . '_' . $_FILES['thumbnail']['name'];
 
         $this->upload->initialize($config);

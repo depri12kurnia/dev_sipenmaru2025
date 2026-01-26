@@ -1,0 +1,5 @@
+# Disable script execution in photos directory and prevent directory listing
+<FilesMatch "\.(php|phtml|php3|php4|php5|phps|phar)$">
+    Require all denied
+</FilesMatch>
+Options -Indexes

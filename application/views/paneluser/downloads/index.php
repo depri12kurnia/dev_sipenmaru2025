@@ -593,7 +593,27 @@
     function viewFile(fileId, fileName) {
         // Update modal title
         document.getElementById('fileName').textContent = fileName;
-        document.getElementById('downloadLink').href = '<?= base_url('downloads/download/') ?>' + fileId;
+        const downloadLink = document.getElementById('downloadLink');
+        // Ensure the link opens in a new tab to avoid modal interference
+        downloadLink.setAttribute('target', '_blank');
+        downloadLink.setAttribute('rel', 'noopener');
+        // Set the href to the server download endpoint
+        downloadLink.href = '<?= base_url('downloads/download/') ?>' + fileId;
+
+        // Robust click handler to avoid modal interference and JS errors
+        downloadLink.onclick = function(e) {
+            e.preventDefault();
+            const url = downloadLink.href;
+            if (!url || url === '#') {
+                return;
+            }
+            try {
+                window.open(url, '_blank', 'noopener');
+            } catch (err) {
+                console.error('Download Error:', err);
+                window.location.href = url;
+            }
+        };
 
         // Load file content via AJAX
         fetch('<?= base_url('downloads/view_ajax/') ?>' + fileId)

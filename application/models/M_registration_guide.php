@@ -21,11 +21,11 @@ class M_registration_guide extends CI_Model
 
     /**
      * Ambil petunjuk berdasarkan type
-     * @param string $type (prestasi|bersama|mandiri)
+     * @param string $type (prestasi|bersama|mandiri_rpl|mandiri_reg)
      */
     public function get_by_type($type)
     {
-        if (!in_array($type, ['prestasi', 'bersama', 'mandiri'])) {
+        if (!in_array($type, ['prestasi', 'bersama', 'mandiri_rpl', 'mandiri_reg'])) {
             return [];
         }
 
@@ -77,7 +77,7 @@ class M_registration_guide extends CI_Model
         $this->db->from($this->table);
 
         // FILTER ENUM TYPE
-        if (!empty($filter_type) && in_array($filter_type, ['prestasi', 'bersama', 'mandiri'])) {
+        if (!empty($filter_type) && in_array($filter_type, ['prestasi', 'bersama', 'mandiri_rpl', 'mandiri_reg'])) {
             $this->db->where('type', $filter_type);
         }
 
@@ -155,7 +155,8 @@ class M_registration_guide extends CI_Model
         return [
             'prestasi' => 'Prestasi',
             'bersama'  => 'Bersama',
-            'mandiri'  => 'Mandiri'
+            'mandiri_rpl'  => 'Mandiri RPL',
+            'mandiri_reg'  => 'Mandiri Reguler'
         ];
     }
 }

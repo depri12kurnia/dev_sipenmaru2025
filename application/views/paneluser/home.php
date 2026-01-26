@@ -237,58 +237,103 @@
     <div class="container">
         <div class="section-title" data-aos="fade-up">
             <h2>Berita & Pengumuman</h2>
-            <p>Update terbaru seputar berita dan pengumuman SPMB Poltekkes Kemenkes Jakarta III
-            </p>
+            <p>Update terbaru seputar berita dan pengumuman SPMB Poltekkes Kemenkes Jakarta III</p>
         </div>
 
-        <!-- News Container -->
-        <div id="news-container" class="row g-4">
-            <?php if (!empty($get_featured_news)): ?>
-                <?php foreach ($get_featured_news as $index => $news): ?>
-                    <div class="col-lg-4 col-md-6">
-                        <div class="news-card" data-aos="fade-up" data-aos-delay="<?= ($index + 1) * 100 ?>">
-                            <div class="news-image" style="background-image: url('<?= !empty($news->thumbnail) ? base_url('public/uploads/news/' . $news->thumbnail) : base_url('assets/img/default-news.jpg') ?>');">
-                                <div class="news-overlay">
-                                    <div class="news-date">
-                                        <i class="fas fa-calendar-alt me-1"></i>
-                                        <?= date('d M Y', strtotime($news->published_at)) ?>
-                                    </div>
-                                    <?php if (!empty($news->category_name)): ?>
-                                        <div class="news-category">
-                                            <i class="fas fa-tag me-1"></i>
-                                            <?= htmlspecialchars($news->category_name) ?>
-                                        </div>
-                                    <?php endif; ?>
-                                </div>
-                            </div>
-                            <div class="news-content">
-                                <h4 class="news-title"><?= $news->title ?></h4>
-                                <p class="news-excerpt">
-                                    <?= !empty($news->excerpt) ? character_limiter($news->excerpt, 120) : character_limiter(strip_tags($news->content), 120) ?>
-                                </p>
-                                <a href="<?= site_url('news/detail/' . $news->slug) ?>" class="news-link">
-                                    Baca Selengkapnya <i class="fas fa-arrow-right ms-1"></i>
-                                </a>
+        <div class="row g-4">
+            <!-- Berita (Left Column) -->
+            <div class="col-lg-6 col-md-6">
+                <div class="program-card" data-aos="fade-up" data-aos-delay="200">
+                    <?php $this->load->view('paneluser/news/home'); ?>
+                </div>
+            </div>
+
+            <!-- Pengumuman (Right Column) -->
+            <div class="col-lg-6 col-md-6">
+                <div class="program-card" data-aos="fade-up" data-aos-delay="200">
+
+
+                    <!-- Pengumuman -->
+                    <!-- Hero Section -->
+                    <div class="download-hero">
+                        <div class="container">
+                            <div class="text-center">
+                                <h1>
+                                    <i class="fas fa-fas fa-bullhorn me-3"></i>
+                                    Pengumuman
+                                </h1>
+                                <p>Akses pengumuman seputar informasi SPMB Poltekkes Jakarta III</p>
                             </div>
                         </div>
                     </div>
-                <?php endforeach; ?>
-            <?php else: ?>
-                <!-- Default news jika tidak ada data -->
-                <div class="text-center py-5">
-                    <i class="fas fa-newspaper fa-4x text-muted mb-3"></i>
-                    <h4>Belum Ada Berita</h4>
-                    <p class="text-muted">Saat ini belum ada berita yang dipublikasikan.</p>
+
+                    <!-- Main Content -->
+                    <section class="py-5">
+                        <div class="container">
+                            <!-- Pengumuman List -->
+                            <div class="download-container">
+                                <?php if (isset($pengumuman) && !empty($pengumuman)): ?>
+                                    <?php foreach ($pengumuman as $pengumuman_item): ?>
+                                        <div class="download-card">
+                                            <div class="row align-items-center">
+                                                <div class="col-md-8">
+                                                    <div class="d-flex align-items-start">
+                                                        <i class="fas fa-file-pdf download-icon"></i>
+                                                        <div class="flex-grow-1">
+                                                            <div class="download-title">
+                                                                <?= htmlspecialchars($pengumuman_item->name) ?>
+                                                            </div>
+                                                            <div class="download-date">
+                                                                <i class="fas fa-calendar me-1"></i>
+                                                                <?= date('d M Y H:i', strtotime($pengumuman_item->created_at)) ?>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="download-actions">
+                                                        <a href="<?= base_url('pengumuman/download/' . $pengumuman_item->id) ?>" title="Unduh File" class="btn btn-download btn-sm">
+                                                            <i class="fas fa-download me-1"></i>
+                                                        </a>
+                                                        <button type="button" class="btn btn-view btn-sm" title="Lihat File" data-bs-toggle="modal" data-bs-target="#viewModal" onclick="viewFile(<?= $pengumuman_item->id ?>, '<?= htmlspecialchars($pengumuman_item->name) ?>')">
+                                                            <i class="fas fa-eye me-1"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    <?php endforeach; ?>
+
+                                    <!-- Pagination -->
+                                    <?php if (isset($pagination) && !empty($pagination)): ?>
+                                        <div class="d-flex justify-content-center mt-5">
+                                            <?= $pagination ?>
+                                        </div>
+                                    <?php endif; ?>
+                                <?php else: ?>
+                                    <div class="empty-state">
+                                        <div class="empty-icon">
+                                            <i class="fas fa-inbox"></i>
+                                        </div>
+                                        <h4 class="text-muted mb-2">Tidak ada file download</h4>
+                                        <p class="text-muted mb-4">Maaf, tidak ada file yang sesuai dengan filter Anda. Silakan coba filter lain atau kembali lagi nanti.</p>
+                                        <a href="<?= base_url('pengumuman') ?>" class="btn btn-download">
+                                            <i class="fas fa-refresh me-2"></i>Lihat Semua Pengumuman
+                                        </a>
+                                    </div>
+                                <?php endif; ?>
+                                <div class="empty-state">
+                                    <a href="<?= base_url('pengumuman') ?>" class="btn btn-download">
+                                        <i class="fas fa-refresh me-2"></i>Lihat Semua Pengumuman
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- End Pengumuman -->
                 </div>
-            <?php endif; ?>
-        </div>
-        <?php if (!empty($get_featured_news) || (!empty($latest_news) && count($latest_news) >= 3)): ?>
-            <div class="text-center mt-4">
-                <a href="<?= site_url('news') ?>" class="btn btn-outline-primary btn-lg">
-                    <i class="fas fa-newspaper me-2"></i>Lihat Semua Berita
-                </a>
             </div>
-        <?php endif; ?>
+        </div>
     </div>
 </section>
 <!-- CTA Section -->
@@ -301,3 +346,108 @@
         </div>
     </div>
 </section>
+
+<!-- View File Modal -->
+<div class="modal fade" id="viewModal" tabindex="-1" aria-labelledby="viewModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable ">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="viewModalLabel">
+                    <i class="fas fa-file-pdf me-2"></i>
+                    <span id="fileName">Lihat File</span>
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-body-content" id="fileContent">
+                    <div class="text-center py-5">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <p class="mt-3 text-muted">Memuat file...</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <a href="#" id="downloadLink" class="btn btn-download">
+                    <i class="fas fa-download me-2"></i>Download
+                </a>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-2"></i>Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function viewFile(fileId, fileName) {
+        // Update modal title
+        document.getElementById('fileName').textContent = fileName;
+        const downloadLink = document.getElementById('downloadLink');
+        // Ensure the link opens in a new tab to avoid modal interference
+        downloadLink.setAttribute('target', '_blank');
+        downloadLink.setAttribute('rel', 'noopener');
+        // Set the href to the server download endpoint
+        downloadLink.href = '<?= base_url('downloads/download/') ?>' + fileId;
+
+        // Robust click handler to avoid modal interference and JS errors
+        downloadLink.onclick = function(e) {
+            e.preventDefault();
+            const url = downloadLink.href;
+            if (!url || url === '#') {
+                return;
+            }
+            try {
+                window.open(url, '_blank', 'noopener');
+            } catch (err) {
+                console.error('Download Error:', err);
+                window.location.href = url;
+            }
+        };
+
+        // Load file content via AJAX
+        fetch('<?= base_url('pengumuman/view_ajax/') ?>' + fileId)
+            .then(response => response.json())
+            .then(data => {
+                const fileContent = document.getElementById('fileContent');
+
+                if (data.success) {
+                    const ext = data.file_extension.toLowerCase();
+
+                    if (ext === 'pdf') {
+                        fileContent.innerHTML = `<embed src="${data.file_url}" type="application/pdf" style="width: 100%; height: 600px;" />`;
+                    } else if (['jpg', 'jpeg', 'png', 'gif', 'webp'].includes(ext)) {
+                        fileContent.innerHTML = `<img src="${data.file_url}" alt="${fileName}" />`;
+                    } else if (ext === 'txt') {
+                        fileContent.innerHTML = `<iframe src="${data.file_url}" style="width: 100%; height: 500px; border: none;"></iframe>`;
+                    } else {
+                        fileContent.innerHTML = `
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle me-2"></i>
+                                <strong>Format tidak didukung</strong>
+                                <p class="mb-0">File dengan format .${ext} tidak dapat ditampilkan di browser. Silakan download file untuk membukanya.</p>
+                            </div>
+                        `;
+                    }
+                } else {
+                    fileContent.innerHTML = `
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            <strong>Error</strong>
+                            <p class="mb-0">${data.message}</p>
+                        </div>
+                    `;
+                }
+            })
+            .catch(error => {
+                document.getElementById('fileContent').innerHTML = `
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>Error</strong>
+                        <p class="mb-0">Gagal memuat file: ${error.message}</p>
+                    </div>
+                `;
+            });
+    }
+</script>
