@@ -317,9 +317,6 @@
                                         </div>
                                         <h4 class="text-muted mb-2">Tidak ada file download</h4>
                                         <p class="text-muted mb-4">Maaf, tidak ada file yang sesuai dengan filter Anda. Silakan coba filter lain atau kembali lagi nanti.</p>
-                                        <a href="<?= base_url('pengumuman') ?>" class="btn btn-download">
-                                            <i class="fas fa-refresh me-2"></i>Lihat Semua Pengumuman
-                                        </a>
                                     </div>
                                 <?php endif; ?>
                                 <div class="empty-state">

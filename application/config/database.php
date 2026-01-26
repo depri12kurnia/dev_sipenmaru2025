@@ -76,9 +76,14 @@ $query_builder = TRUE;
 $db['default'] = array(
 	'dsn'	=> '',
 	'hostname' => 'localhost',
+	// Develop to localhost
 	'username' => 'root',
 	'password' => '',
 	'database' => 'dev_sipenmaru2025',
+	// publish to production
+	// 'username' => 'poltekj3_userspmb',
+	// 'password' => '17415#Jakarta3',
+	// 'database' => 'poltekj3_spmb',
 	'dbdriver' => 'mysqli',
 	'dbprefix' => '',
 	'pconnect' => TRUE,
